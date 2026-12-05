@@ -891,9 +891,11 @@
     }
     if (detail.hidden) homeScroll = scrollY;
     const pg = PAGES[name], row = PROJECTS.flatMap(s => s.projects).find(p => p[0] === name);
+    // phones: hero shows the grid thumbnail (4:3) instead of the tall 2:1 MAIN
+    const thumb = (PROJECTS.flatMap(s => s.items || []).find(it => it.name === name) || {}).src;
     const i = allNames.indexOf(name), next = allNames[i + 1], prev = allNames[i - 1]; // no wrap: first has no prev, last has no next
     detail.innerHTML = `
-      ${pg.images[0] ? `<div class="detail-hero"><img src="${pg.images[0].src}" alt="${pg.images[0].name}"></div>` : ""}
+      ${pg.images[0] ? `<div class="detail-hero"><picture>${thumb ? `<source media="(max-width: 720px)" srcset="${thumb}">` : ""}<img src="${pg.images[0].src}" alt="${pg.images[0].name}"></picture></div>` : ""}
       <div class="detail-head">
         <h1>${name}<span class="meta">${(r => r ? "Role: " + r[1] : row[2])(pg.info.find(([k]) => k === "Role"))}</span></h1>
         <div>
