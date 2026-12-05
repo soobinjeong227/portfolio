@@ -185,7 +185,16 @@
     #detail[data-page="chungnam-arts-center"] .detail-media > figure, #detail[data-page="chungnam-arts-center"] .beside img { width: calc(100% + 2 * var(--pad)) !important; max-width: none; justify-self: start !important; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); }
     #detail[data-page="chungnam-arts-center"] .detail-media .media-note { padding: 0 var(--pad); }
     #detail[data-page="chungnam-arts-center"] .detail-media .media-text.left { width: auto; }
+    .detail-media figure.crop .media { display: block; aspect-ratio: var(--ar); }
+    .detail-media figure.crop .media img { width: var(--iw); max-width: none; height: auto; margin: var(--mt) 0 0 var(--ml); }
+    .detail-media figure.crop .media-label { right: var(--pr) !important; top: var(--pt) !important; }
+    #detail[data-page="chungnam-arts-center"] .detail-media img { cursor: zoom-in; }
   }
+
+  /* phone: tap an image to see it full screen (pinch to zoom) */
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: #fff; display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: pinch-zoom pan-x pan-y; animation: fadeIn .25s both; }
+  .lightbox img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+  .lightbox button { position: fixed; top: 10px; right: 12px; font-size: 28px; line-height: 1; padding: 6px 8px; }
 
   /* Density switch */
   .density { display: flex; gap: 4px; }
@@ -498,17 +507,17 @@
       ],
       images: [
         { name: "CNAC_02.JPG", src: "images/CNAC_02.jpg" },
-        { name: "CNAC_03.JPG", src: "images/CNAC_03.jpg", labels: [["Led the competition report", 2.5, 93.5, "role"]] },
-        { name: "CNAC_04.JPG", src: "images/CNAC_04.jpg" },
+        { name: "CNAC_03.JPG", src: "images/CNAC_03.jpg", crop: [0.0390, 0.0938, 0.9915, 0.9062, 1.7050], labels: [["Led the competition report", 2.5, 93.5, "role"]] },
+        { name: "CNAC_04.JPG", src: "images/CNAC_04.jpg", crop: [0.1220, 0.1166, 0.9065, 0.8824, 2.1390] },
         { name: "CNAC_05.JPG", src: "images/CNAC_05.jpg", space: true },
         { text: "Rising from the landscape, the roof sweeps upward in a single gesture, drawing on the curved eaves of traditional Korean architecture. Beneath it, a fully glazed facade reveals the warm timber interior and the spiral stair, turning the lobby into a lantern that faces the plaza. The forecourt gathers visitors from the surrounding park and guides them toward the main entrance.", left: true },
         { name: "CNAC_06.JPG", src: "images/CNAC_06.jpg" },
         { text: "The main lobby unfolds beneath a sweeping timber ceiling, where a curved stair and stepped seating draw visitors up from the plaza. Layered balconies wrap around the hall volume, opening views across the foyer and out to the landscape through a continuous glass facade. Throughout the day, the lobby works as an open civic living room.", left: true },
         { text: "Inside, the foyer rises through the full height of the building, framed by slender columns and a timber-slatted ceiling that follows the curve of the roof. Sculpted balconies and an open stair connect each level, while the glass facade keeps the surrounding hills in constant view.", beside: ["images/CNAC_07_1.jpg", "images/CNAC_07_2.jpg"] },
-        { name: "CNAC_11.JPG", src: "images/CNAC_11.jpg", top: 100, labels: [["Modeled the structure in Revit", 6.5, 93.85, "role"]], noteClass: "cn", note: "The Chungnam Arts Center employs a diagrid structural system aligned with its non-orthogonal roof geometry, achieving both structural efficiency and formal clarity. The frame was rationalized to reduce member types and improve constructability, while BIM-based coordination kept design, structure, and construction consistent throughout the project." },
-        { name: "CNAC_09.JPG", src: "images/CNAC_09.jpg", top: 60 },
-        { name: "CNAC_10.JPG", src: "images/CNAC_10.jpg", top: 40 },
-        { name: "CNAC_13.JPG", src: "images/CNAC_13.jpg", top: 90, labels: [["Drafted all structural drawings", 8, 103, "role"]] },
+        { name: "CNAC_11.JPG", src: "images/CNAC_11.jpg", crop: [0.4990, 0.0375, 0.9355, 0.9597, 1.4144], top: 100, labels: [["Modeled the structure in Revit", 6.5, 93.85, "role"]], noteClass: "cn", note: "The Chungnam Arts Center employs a diagrid structural system aligned with its non-orthogonal roof geometry, achieving both structural efficiency and formal clarity. The frame was rationalized to reduce member types and improve constructability, while BIM-based coordination kept design, structure, and construction consistent throughout the project." },
+        { name: "CNAC_09.JPG", src: "images/CNAC_09.jpg", crop: [0.0720, 0.0247, 0.9360, 0.9689, 1.4134], top: 60 },
+        { name: "CNAC_10.JPG", src: "images/CNAC_10.jpg", crop: [0.0720, 0.0248, 0.9360, 0.9689, 1.4144], top: 40 },
+        { name: "CNAC_13.JPG", src: "images/CNAC_13.jpg", crop: [0.0310, 0.0054, 0.9360, 1.0000, 1.3523], top: 90, labels: [["Drafted all structural drawings", 8, 103, "role"]] },
         { name: "CNAC_12.JPG", src: "images/CNAC_12.jpg", top: 190 }
       ]
     },
@@ -881,8 +890,22 @@
   }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach(n => io.observe(n));
 
+  document.getElementById("detail").addEventListener("click", e => {
+    const img = e.target.closest(".detail-media img");
+    if (!img || !matchMedia("(max-width: 720px)").matches || e.currentTarget.dataset.page !== "chungnam-arts-center") return;
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.innerHTML = `<img src="${img.getAttribute("src")}" alt=""><button aria-label="Close">×</button>`;
+    lb.onclick = () => lb.remove();
+    document.body.append(lb);
+  });
+  addEventListener("hashchange", () => document.querySelector(".lightbox")?.remove());
+
   // Project pages: #slug shows the page, anything else shows home
   const home = document.getElementById("home"), detail = document.getElementById("detail");
+  // phone-only crop of a drawing's white margins: crop = [x0, y0, x1, y1, width/height of the image], as fractions
+  const cropVars = c => c ? `--ar:${(c[2] - c[0]) * c[4] / (c[3] - c[1])};--iw:${100 / (c[2] - c[0])}%;--ml:${-100 * c[0] / (c[2] - c[0])}%;--mt:${-100 * c[1] / ((c[2] - c[0]) * c[4])}%` : "";
+  const cropLabel = (c, l) => `;--pr:${Math.max(0, 100 * (l[1] / 100 - (1 - c[2])) / (c[2] - c[0]))}%;--pt:${100 * (l[2] / 100 - c[1]) / (c[3] - c[1])}%`;
   const allNames = PROJECTS.flatMap(s => s.projects.map(p => p[0])).filter(n => PAGES[n]);
   let homeScroll = 0;
   function route() {
@@ -915,7 +938,7 @@
         </div>
       </div>
       <div class="detail-media">
-        ${pg.images.slice(1).map(im => im.beside ? `<div class="beside"><div>${im.beside.map(src => `<img class="reveal" src="${src}" alt="">`).join("")}</div><p class="reveal">${im.text}</p></div>` : im.text ? `<p class="media-text${im.left ? " left" : ""}${im.right ? " r" : ""} reveal">${im.text}</p>` : `<figure class="reveal${im.space ? " space" : ""}"${im.top || im.width ? ` style="${im.top ? `margin-top:${im.top}px;` : ""}${im.width ? `width:${im.width};justify-self:${im.right ? "end" : im.left ? "start" : "center"}` : ""}"` : ""}><div class="mwrap"><div class="media"${im.ratio ? ` style="aspect-ratio:${im.ratio}"` : ""}>${/\.mp4$/i.test(im.src) ? `<video src="${im.src}" autoplay muted loop playsinline></video>` : `<img src="${im.src}" alt="${im.name}"${im.imgw ? ` style="width:${im.imgw};height:auto;margin-right:auto"` : ""}>`}</div>${(im.labels || []).map(l => `<span class="media-label${l[3] ? " " + l[3] : ""}" style="right:${l[1]}%;top:${l[2]}%">${l[0]}</span>`).join("")}</div>${im.note ? `<p class="media-note${im.noteRight ? " r" : ""}${im.noteClass ? " " + im.noteClass : ""}">${im.note}</p>` : ""}</figure>`).join("")}
+        ${pg.images.slice(1).map(im => im.beside ? `<div class="beside"><div>${im.beside.map(src => `<img class="reveal" src="${src}" alt="">`).join("")}</div><p class="reveal">${im.text}</p></div>` : im.text ? `<p class="media-text${im.left ? " left" : ""}${im.right ? " r" : ""} reveal">${im.text}</p>` : `<figure class="reveal${im.space ? " space" : ""}${im.crop ? " crop" : ""}"${im.top || im.width || im.crop ? ` style="${im.top ? `margin-top:${im.top}px;` : ""}${im.width ? `width:${im.width};justify-self:${im.right ? "end" : im.left ? "start" : "center"};` : ""}${cropVars(im.crop)}"` : ""}><div class="mwrap"><div class="media"${im.ratio ? ` style="aspect-ratio:${im.ratio}"` : ""}>${/\.mp4$/i.test(im.src) ? `<video src="${im.src}" autoplay muted loop playsinline></video>` : `<img src="${im.src}" alt="${im.name}"${im.imgw ? ` style="width:${im.imgw};height:auto;margin-right:auto"` : ""}>`}</div>${(im.labels || []).map(l => `<span class="media-label${l[3] ? " " + l[3] : ""}" style="right:${l[1]}%;top:${l[2]}%${im.crop ? cropLabel(im.crop, l) : ""}">${l[0]}</span>`).join("")}</div>${im.note ? `<p class="media-note${im.noteRight ? " r" : ""}${im.noteClass ? " " + im.noteClass : ""}">${im.note}</p>` : ""}</figure>`).join("")}
       </div>
       <nav class="pn">${prev ? `<a class="prev" href="#${slug(prev)}"><span class="meta">Previous project</span><span>← ${prev}</span></a>` : ""}${next ? `<a class="next" href="#${slug(next)}"><span class="meta">Next project</span><span>${next} →</span></a>` : ""}</nav>`;
     detail.dataset.page = slug(name);
