@@ -203,6 +203,13 @@
   .lightbox img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
   .lightbox button { position: fixed; top: 10px; right: 12px; font-size: 28px; line-height: 1; padding: 6px 8px; }
 
+  /* Column switch: phones only (PC/iPad always 4 columns) */
+  .density { display: none; gap: 4px; }
+  .density button { width: 14px; height: 12px; display: grid; gap: 1.5px; opacity: .3; }
+  .density button.active { opacity: 1; }
+  .density button span { background: var(--fg); }
+  .density [data-cols="2"] { grid-template-columns: repeat(2, 1fr); }
+
 
   /* Info panel */
   /* Information page (#information), shown like a project page */
@@ -314,7 +321,8 @@
   @media (max-width: 600px) {
     .intro { min-height: 52vh; align-items: flex-end; padding-bottom: 14vh; }
     .intro p { font-size: 22px; }
-    .grid { grid-template-columns: 1fr !important; gap: 20px; }
+    .grid { grid-template-columns: repeat(var(--mcols, 1), 1fr) !important; gap: 20px; }
+    .density { display: flex; }
     figcaption { font-size: 10px; }
     .project-title { flex-wrap: wrap; }
     .desc p { font-size: 14px; }
@@ -823,6 +831,7 @@
   const link = (name, inner) => PAGES[name] ? `<a href="#${slug(name)}">${inner}</a>` : inner;
 
   const root = document.getElementById("project-list");
+  const densityIcon = n => `<button data-cols="${n}" aria-label="${n} columns"${n === 1 ? ' class="active"' : ""}>${"<span></span>".repeat(n)}</button>`;
 
   PROJECTS.forEach(p => {
     const el = document.createElement("section");
@@ -834,6 +843,7 @@
           <span>${p.title},</span><span class="meta">${p.category}${p.heading || !p.year ? "" : `, ${p.year}`}</span>
           <button class="toggle" aria-label="Toggle description">+</button>
         </div>
+        <div class="density">${densityIcon(1)}${densityIcon(2)}</div>
       </div>
       <div class="desc"><div>
         <p>${p.desc}</p>
@@ -852,7 +862,24 @@
           return head + `<figure class="reveal" style="--d:${(i % 4) * 80}ms">${link(item.name, `<div class="media" style="aspect-ratio:${ratio}">${inner}${item.badge ? `<span class="badge">${item.badge}</span>` : ""}</div><figcaption>${item.name}</figcaption>`)}</figure>`;
         }).join("")}
       </div>`;
+    const grid = el.querySelector(".grid");
     el.querySelector(".toggle").onclick = () => el.classList.toggle("open");
+    el.querySelectorAll(".density button").forEach(b => {
+      b.onclick = () => {
+        // FLIP: measure, change layout, animate from old positions
+        const figs = [...grid.children];
+        const before = figs.map(f => f.getBoundingClientRect());
+        grid.style.setProperty("--mcols", b.dataset.cols);
+        el.querySelectorAll(".density button").forEach(x => x.classList.toggle("active", x === b));
+        figs.forEach((f, i) => {
+          const a = before[i], z = f.getBoundingClientRect();
+          f.animate([
+            { transformOrigin: "0 0", transform: `translate(${a.left - z.left}px, ${a.top - z.top}px) scale(${a.width / z.width})` },
+            { transformOrigin: "0 0", transform: "none" }
+          ], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)", delay: i * 12 });
+        });
+      };
+    });
     root.appendChild(el);
   });
 
