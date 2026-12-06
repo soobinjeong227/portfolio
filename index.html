@@ -321,8 +321,11 @@
   @media (max-width: 600px) {
     .intro { min-height: 52vh; align-items: flex-end; padding-bottom: 14vh; }
     .intro p { font-size: 22px; }
-    .grid { grid-template-columns: repeat(var(--mcols, 1), 1fr) !important; gap: 20px; }
+    /* phones: thumbnails edge to edge, captions keep the page margin */
+    .grid { grid-template-columns: repeat(var(--mcols, 1), 1fr) !important; gap: 12px 0; margin: 0 calc(-1 * var(--pad)); }
+    .grid figcaption, .grid .subhead { padding-left: var(--pad); padding-right: var(--pad); }
     .density { display: flex; }
+    .grid.two { row-gap: 10px; }
     figcaption { font-size: 10px; }
     .project-title { flex-wrap: wrap; }
     .desc p { font-size: 14px; }
@@ -870,6 +873,7 @@
         const figs = [...grid.children];
         const before = figs.map(f => f.getBoundingClientRect());
         grid.style.setProperty("--mcols", b.dataset.cols);
+        grid.classList.toggle("two", b.dataset.cols === "2");
         el.querySelectorAll(".density button").forEach(x => x.classList.toggle("active", x === b));
         figs.forEach((f, i) => {
           const a = before[i], z = f.getBoundingClientRect();
