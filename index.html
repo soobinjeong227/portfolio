@@ -203,17 +203,6 @@
   .lightbox img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
   .lightbox button { position: fixed; top: 10px; right: 12px; font-size: 28px; line-height: 1; padding: 6px 8px; }
 
-  /* Density switch */
-  .density { display: flex; gap: 4px; }
-  .density button {
-    width: 14px; height: 12px;
-    display: grid; gap: 1.5px; opacity: .3;
-  }
-  .density button.active { opacity: 1; }
-  .density button span { background: var(--fg); }
-  .density [data-cols="2"] { grid-template-columns: repeat(2, 1fr); }
-  .density [data-cols="4"] { grid-template-columns: repeat(3, 1fr); }
-  .density [data-cols="6"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
 
   /* Info panel */
   /* Information page (#information), shown like a project page */
@@ -315,11 +304,11 @@
     .intro { min-height: 55vh; }
     .intro p { font-size: 24px; }
     .project-bar { top: 50px; }
-    .density { display: none; }
-    .grid { grid-template-columns: repeat(2, 1fr) !important; }
     figcaption { font-size: 9px; }
     .panel { grid-template-columns: 1fr; padding-top: 72px; }
   }
+  /* iPad keeps 4 columns (user); only small screens drop to 2 */
+  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr) !important; } }
 
   /* ---- Mobile ---- */
   @media (max-width: 600px) {
@@ -834,7 +823,6 @@
   const link = (name, inner) => PAGES[name] ? `<a href="#${slug(name)}">${inner}</a>` : inner;
 
   const root = document.getElementById("project-list");
-  const densityIcon = n => `<button data-cols="${n}" aria-label="${n} columns">${"<span></span>".repeat(n === 2 ? 2 : n === 4 ? 3 : 6)}</button>`;
 
   PROJECTS.forEach(p => {
     const el = document.createElement("section");
@@ -846,7 +834,6 @@
           <span>${p.title},</span><span class="meta">${p.category}${p.heading || !p.year ? "" : `, ${p.year}`}</span>
           <button class="toggle" aria-label="Toggle description">+</button>
         </div>
-        <div class="density">${densityIcon(2)}${densityIcon(4)}</div>
       </div>
       <div class="desc"><div>
         <p>${p.desc}</p>
@@ -865,25 +852,7 @@
           return head + `<figure class="reveal" style="--d:${(i % 4) * 80}ms">${link(item.name, `<div class="media" style="aspect-ratio:${ratio}">${inner}${item.badge ? `<span class="badge">${item.badge}</span>` : ""}</div><figcaption>${item.name}</figcaption>`)}</figure>`;
         }).join("")}
       </div>`;
-    const grid = el.querySelector(".grid");
     el.querySelector(".toggle").onclick = () => el.classList.toggle("open");
-    el.querySelectorAll(".density button").forEach(b => {
-      if (b.dataset.cols === "4") b.classList.add("active");
-      b.onclick = () => {
-        // FLIP: measure, change layout, animate from old positions
-        const figs = [...grid.children];
-        const before = figs.map(f => f.getBoundingClientRect());
-        grid.style.setProperty("--cols", b.dataset.cols);
-        el.querySelectorAll(".density button").forEach(x => x.classList.toggle("active", x === b));
-        figs.forEach((f, i) => {
-          const a = before[i], z = f.getBoundingClientRect();
-          f.animate([
-            { transformOrigin: "0 0", transform: `translate(${a.left - z.left}px, ${a.top - z.top}px) scale(${a.width / z.width})` },
-            { transformOrigin: "0 0", transform: "none" }
-          ], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)", delay: i * 12 });
-        });
-      };
-    });
     root.appendChild(el);
   });
 
