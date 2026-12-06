@@ -322,16 +322,16 @@
     .intro { min-height: 52vh; align-items: flex-end; padding-bottom: 14vh; }
     .intro p { font-size: 22px; }
     /* phones: thumbnails edge to edge, captions keep the page margin */
-    .grid { grid-template-columns: repeat(var(--mcols, 1), 1fr) !important; gap: 10px 0; margin: 0 calc(-1 * var(--pad)); }
-    .grid figcaption, .grid .subhead { padding-left: var(--pad); padding-right: var(--pad); }
+    .grid { grid-template-columns: repeat(var(--mcols, 1), 1fr) !important; gap: 12px 0; margin: 0 calc(-1 * var(--pad)); }
+    .grid figcaption { padding: 0 6px; line-height: 1.2; }
+    .grid .subhead { padding-left: var(--pad); padding-right: var(--pad); }
     .density { display: flex; }
     .project-bar { position: static; margin-bottom: 4px; align-items: flex-end; }
     .density { margin-bottom: 4px; }
-    .grid figure { gap: 2px; }
+    .grid figure { gap: 0; }
     .grid figcaption { text-transform: none; }
     .project-title { font-size: 12.6px; }
-    .grid.two { row-gap: 8px; }
-    .grid.two figcaption { padding: 0 6px; }
+    .grid.two { row-gap: 10px; }
     figcaption { font-size: 10px; }
     .project-title { flex-wrap: wrap; }
     .desc p { font-size: 14px; }
