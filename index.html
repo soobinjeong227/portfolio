@@ -186,6 +186,8 @@
     .detail-media > figure.bleed, .beside img { width: calc(100% + 2 * var(--pad)) !important; max-width: none; justify-self: start !important; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); }
     .detail-media figure.bleed .media-note { padding: 0 var(--pad); }
     .detail-media figure.bleed .media-label { margin-right: var(--pad); }
+    /* role labels sit right-aligned just below the image so they never cover a drawing */
+    .detail-media .media-label.role { position: static; display: block; text-align: right; transform: none; margin-top: 8px; white-space: normal; }
     .detail-media .media img { width: 100% !important; margin: 0 !important; }
     .detail-media .media-text.left { width: auto; }
     .detail-media figure.crop .media { display: block; aspect-ratio: var(--ar); }
