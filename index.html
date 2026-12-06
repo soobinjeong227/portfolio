@@ -188,6 +188,7 @@
     .detail-media figure.crop .media img { width: var(--iw); max-width: none; height: auto; margin: var(--mt) 0 0 var(--ml); }
     .detail-media figure.crop .media-label { right: var(--pr) !important; top: var(--pt) !important; }
     #detail[data-page="chungnam-arts-center"] .detail-media img { cursor: zoom-in; }
+    .detail-media figure.cn04 { width: 90%; justify-self: center; margin-top: 40px; }
   }
 
   /* phone: tap an image to see it full screen (pinch to zoom) */
@@ -507,7 +508,7 @@
       images: [
         { name: "CNAC_02.JPG", src: "images/CNAC_02.jpg" },
         { name: "CNAC_03.JPG", src: "images/CNAC_03.jpg", crop: [0.0540, 0.0938, 0.9765, 0.9062, 1.7050], labels: [["Led the competition report", 2.5, 93.5, "role"]] },
-        { name: "CNAC_04.JPG", src: "images/CNAC_04.jpg", crop: [0.1370, 0.1166, 0.8915, 0.8824, 2.1390] },
+        { name: "CNAC_04.JPG", src: "images/CNAC_04.jpg", cls: "cn04", crop: [0.1370, 0.1166, 0.8915, 0.8824, 2.1390] },
         { name: "CNAC_05.JPG", src: "images/CNAC_05.jpg", bleed: true, space: true },
         { text: "Rising from the landscape, the roof sweeps upward in a single gesture, drawing on the curved eaves of traditional Korean architecture. Beneath it, a fully glazed facade reveals the warm timber interior and the spiral stair, turning the lobby into a lantern that faces the plaza. The forecourt gathers visitors from the surrounding park and guides them toward the main entrance.", left: true },
         { name: "CNAC_06.JPG", src: "images/CNAC_06.jpg", bleed: true },
@@ -937,7 +938,7 @@
         </div>
       </div>
       <div class="detail-media">
-        ${pg.images.slice(1).map(im => im.beside ? `<div class="beside"><div>${im.beside.map(src => `<img class="reveal" src="${src}" alt="">`).join("")}</div><p class="reveal">${im.text}</p></div>` : im.text ? `<p class="media-text${im.left ? " left" : ""}${im.right ? " r" : ""} reveal">${im.text}</p>` : `<figure class="reveal${im.space ? " space" : ""}${im.crop ? " crop" : ""}${im.bleed ? " bleed" : ""}"${im.top || im.width || im.crop ? ` style="${im.top ? `margin-top:${im.top}px;` : ""}${im.width ? `width:${im.width};justify-self:${im.right ? "end" : im.left ? "start" : "center"};` : ""}${cropVars(im.crop)}"` : ""}><div class="mwrap"><div class="media"${im.ratio ? ` style="aspect-ratio:${im.ratio}"` : ""}>${/\.mp4$/i.test(im.src) ? `<video src="${im.src}" autoplay muted loop playsinline></video>` : `<img src="${im.src}" alt="${im.name}"${im.imgw ? ` style="width:${im.imgw};height:auto;margin-right:auto"` : ""}>`}</div>${(im.labels || []).map(l => `<span class="media-label${l[3] ? " " + l[3] : ""}" style="right:${l[1]}%;top:${l[2]}%${im.crop ? cropLabel(im.crop, l) : ""}">${l[0]}</span>`).join("")}</div>${im.note ? `<p class="media-note${im.noteRight ? " r" : ""}${im.noteClass ? " " + im.noteClass : ""}">${im.note}</p>` : ""}</figure>`).join("")}
+        ${pg.images.slice(1).map(im => im.beside ? `<div class="beside"><div>${im.beside.map(src => `<img class="reveal" src="${src}" alt="">`).join("")}</div><p class="reveal">${im.text}</p></div>` : im.text ? `<p class="media-text${im.left ? " left" : ""}${im.right ? " r" : ""} reveal">${im.text}</p>` : `<figure class="reveal${im.space ? " space" : ""}${im.crop ? " crop" : ""}${im.bleed ? " bleed" : ""}${im.cls ? " " + im.cls : ""}"${im.top || im.width || im.crop ? ` style="${im.top ? `margin-top:${im.top}px;` : ""}${im.width ? `width:${im.width};justify-self:${im.right ? "end" : im.left ? "start" : "center"};` : ""}${cropVars(im.crop)}"` : ""}><div class="mwrap"><div class="media"${im.ratio ? ` style="aspect-ratio:${im.ratio}"` : ""}>${/\.mp4$/i.test(im.src) ? `<video src="${im.src}" autoplay muted loop playsinline></video>` : `<img src="${im.src}" alt="${im.name}"${im.imgw ? ` style="width:${im.imgw};height:auto;margin-right:auto"` : ""}>`}</div>${(im.labels || []).map(l => `<span class="media-label${l[3] ? " " + l[3] : ""}" style="right:${l[1]}%;top:${l[2]}%${im.crop ? cropLabel(im.crop, l) : ""}">${l[0]}</span>`).join("")}</div>${im.note ? `<p class="media-note${im.noteRight ? " r" : ""}${im.noteClass ? " " + im.noteClass : ""}">${im.note}</p>` : ""}</figure>`).join("")}
       </div>
       <nav class="pn">${prev ? `<a class="prev" href="#${slug(prev)}"><span class="meta">Previous project</span><span>← ${prev}</span></a>` : ""}${next ? `<a class="next" href="#${slug(next)}"><span class="meta">Next project</span><span>${next} →</span></a>` : ""}</nav>`;
     detail.dataset.page = slug(name);
