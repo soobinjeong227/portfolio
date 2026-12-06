@@ -181,14 +181,18 @@
     .detail-head p, .detail-media .media-text, .detail-media .media-note, .detail-media .beside p, .detail-media .media-label.role { font-size: 12px; }
     .detail-media .media-label, .pn .meta { font-size: 10.4px; }
     .pn a { font-size: 16px; }
-    /* phones, 충남: photos edge to edge; diagrams/drawings cropped (figure.crop) but keep the page side margins */
-    #detail[data-page="chungnam-arts-center"] .detail-media > figure.bleed, #detail[data-page="chungnam-arts-center"] .beside img { width: calc(100% + 2 * var(--pad)) !important; max-width: none; justify-self: start !important; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); }
-    #detail[data-page="chungnam-arts-center"] .detail-media .media-text.left { width: auto; }
+    /* phones: photos edge to edge (figure.bleed); diagrams/drawings cropped to content (figure.crop) inside the page side margins */
+    .detail-media > figure { width: 100% !important; justify-self: stretch !important; }
+    .detail-media > figure.bleed, .beside img { width: calc(100% + 2 * var(--pad)) !important; max-width: none; justify-self: start !important; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); }
+    .detail-media figure.bleed .media-note { padding: 0 var(--pad); }
+    .detail-media figure.bleed .media-label { margin-right: var(--pad); }
+    .detail-media .media img { width: 100% !important; margin: 0 !important; }
+    .detail-media .media-text.left { width: auto; }
     .detail-media figure.crop .media { display: block; aspect-ratio: var(--ar); }
-    .detail-media figure.crop .media img { width: var(--iw); max-width: none; height: auto; margin: var(--mt) 0 0 var(--ml); }
+    .detail-media figure.crop .media img { width: var(--iw) !important; max-width: none; height: auto; margin: var(--mt) 0 0 var(--ml) !important; }
     .detail-media figure.crop .media-label { right: var(--pr) !important; top: var(--pt) !important; }
-    #detail[data-page="chungnam-arts-center"] .detail-media img { cursor: zoom-in; }
-    .detail-media figure.cn04 { width: 90%; justify-self: center; margin-top: 80px; }
+    .detail-media img { cursor: zoom-in; }
+    .detail-media figure.cn04 { width: 90% !important; justify-self: center !important; margin-top: 80px !important; }
     .detail-media figure.cn11 .mwrap { width: 90%; margin: 0 auto; }
   }
 
@@ -539,13 +543,13 @@
       ],
       images: [
         { name: "YUHAN_02.JPG", src: "images/YUHAN_02.jpg" },
-        { name: "YUHAN_03.JPG", src: "images/YUHAN_03.jpg", top: 60, width: "90%", right: true, labels: [["Built the architectural and structural Revit models", 3.6, 97.5, "role"]], note: "The renovation was developed using Revit&rsquo;s phasing tools. The existing building was first modeled as built, and the project was then organized into Existing, Demolition, and New Construction phases. Phase filters and graphic overrides distinguished retained, removed, and new elements in every view, supporting a renovation-focused design workflow across plans, sections, and 3D views." },
-        { name: "YUHAN_05.JPG", src: "images/YUHAN_05.jpg", top: 60 },
+        { name: "YUHAN_03.JPG", src: "images/YUHAN_03.jpg", crop: [0.3640, 0.0580, 0.9645, 0.9519, 1.4144], top: 60, width: "90%", right: true, labels: [["Built the architectural and structural Revit models", 3.6, 97.5, "role"]], note: "The renovation was developed using Revit&rsquo;s phasing tools. The existing building was first modeled as built, and the project was then organized into Existing, Demolition, and New Construction phases. Phase filters and graphic overrides distinguished retained, removed, and new elements in every view, supporting a renovation-focused design workflow across plans, sections, and 3D views." },
+        { name: "YUHAN_05.JPG", src: "images/YUHAN_05.jpg", bleed: true, top: 60 },
         { text: "The project is organized around the interplay between exterior and interior spaces. Outdoor gardens create moments of rest and movement within the dense city, mediating between the urban context and the building through gradual, continuous transitions. At the center, an open architectural core accommodates diverse activities and users, functioning as a shared platform that connects the corporation and the local community.", left: true, right: true },
-        { name: "YUHAN_06.JPG", src: "images/YUHAN_06.jpg", top: 50, width: "80%", labels: [["Drafted all detail drawings", 0.5, 97.5, "role"]] },
-        { name: "YUHAN_11.JPG", src: "images/YUHAN_11.jpg", top: 120, width: "85%", imgw: "71.06%", labels: [["Modeled the structure and ran QC", 0, 88.8, "role"]], noteRight: true, note: "Working in Revit allowed the existing structure and the new steel framing to be coordinated within a single model. Retained columns and slabs were clearly distinguished from added members, making the scope of intervention legible at a glance. All drawings were generated from this one model, so every change stayed consistent." },
+        { name: "YUHAN_06.JPG", src: "images/YUHAN_06.jpg", crop: [0.0004, 0.0385, 0.9983, 0.9615, 0.6999], top: 50, width: "80%", labels: [["Drafted all detail drawings", 0.5, 97.5, "role"]] },
+        { name: "YUHAN_11.JPG", src: "images/YUHAN_11.jpg", crop: [0.0022, 0.0152, 0.9809, 0.9220, 1.0543], top: 120, width: "85%", imgw: "71.06%", labels: [["Modeled the structure and ran QC", 0, 88.8, "role"]], noteRight: true, note: "Working in Revit allowed the existing structure and the new steel framing to be coordinated within a single model. Retained columns and slabs were clearly distinguished from added members, making the scope of intervention legible at a glance. All drawings were generated from this one model, so every change stayed consistent." },
         { name: "YUHAN_09.MP4", src: "images/YUHAN_09.mp4", top: 100, width: "85%", labels: [["Existing Building", 51.6, 47.8], ["Existing + Demolition", 0.4, 47.8], ["Completed Building", 51.6, 96.4], ["Exterior + Interior", 0.4, 96.4]] },
-        { name: "YUHAN_08.JPG", src: "images/YUHAN_08.jpg", top: 160 }
+        { name: "YUHAN_08.JPG", src: "images/YUHAN_08.jpg", bleed: true, top: 160 }
       ]
     },
     "Gwanggyo Central Plaza": {
@@ -565,14 +569,14 @@
       ],
       images: [
         { name: "GWANGGYO_03.JPG", src: "images/GWANGGYO_03.jpg" },
-        { name: "GWANGGYO_10.JPG", src: "images/GWANGGYO_10.jpg", top: 140, width: "52.25%", right: true, noteClass: "gg", note: "Gwanggyo Central Plaza extends the city&rsquo;s central public space over a block of underground facilities. A field of white pergolas, glass pavilions and planted terraces covers the plaza, giving shade and rhythm to the open ground while marking the entrances and light wells to the levels below. An elevated walkway threads through the canopy, linking the surrounding residential towers and the street to the lake park beyond." },
-        { name: "GWANGGYO_04.JPG", src: "images/GWANGGYO_04.jpg", top: 60 },
-        { name: "GWANGGYO_05.JPG", src: "images/GWANGGYO_05.jpg", top: 60 },
-        { name: "GWANGGYO_07.JPG", src: "images/GWANGGYO_07.jpg", top: 140 },
-        { name: "GWANGGYO_08.JPG", src: "images/GWANGGYO_08.jpg", top: 40, labels: [["Drafted all structural drawings", 9.5, 100.5, "role"]] },
-        { name: "GWANGGYO_11.JPG", src: "images/GWANGGYO_11.jpg", top: 200 },
-        { name: "GWANGGYO_12.JPG", src: "images/GWANGGYO_12.jpg", top: 60, labels: [["Built the architectural and structural Revit models", 0, 104, "role"]] },
-        { name: "GWANGGYO_06.JPG", src: "images/GWANGGYO_06.jpg", top: 230 }
+        { name: "GWANGGYO_10.JPG", src: "images/GWANGGYO_10.jpg", bleed: true, top: 140, width: "52.25%", right: true, noteClass: "gg", note: "Gwanggyo Central Plaza extends the city&rsquo;s central public space over a block of underground facilities. A field of white pergolas, glass pavilions and planted terraces covers the plaza, giving shade and rhythm to the open ground while marking the entrances and light wells to the levels below. An elevated walkway threads through the canopy, linking the surrounding residential towers and the street to the lake park beyond." },
+        { name: "GWANGGYO_04.JPG", src: "images/GWANGGYO_04.jpg", bleed: true, top: 60 },
+        { name: "GWANGGYO_05.JPG", src: "images/GWANGGYO_05.jpg", bleed: true, top: 60 },
+        { name: "GWANGGYO_07.JPG", src: "images/GWANGGYO_07.jpg", crop: [0.0810, 0.0453, 0.9200, 0.9887, 1.4144], top: 140 },
+        { name: "GWANGGYO_08.JPG", src: "images/GWANGGYO_08.jpg", crop: [0.0800, 0.0453, 0.9200, 0.9887, 1.4144], top: 40, labels: [["Drafted all structural drawings", 9.5, 100.5, "role"]] },
+        { name: "GWANGGYO_11.JPG", src: "images/GWANGGYO_11.jpg", bleed: true, top: 200 },
+        { name: "GWANGGYO_12.JPG", src: "images/GWANGGYO_12.jpg", bleed: true, top: 60, labels: [["Built the architectural and structural Revit models", 0, 104, "role"]] },
+        { name: "GWANGGYO_06.JPG", src: "images/GWANGGYO_06.jpg", bleed: true, top: 230 }
       ]
     },
     "Jeju Jungmun Integrated Resort": {
@@ -592,12 +596,12 @@
       ],
       images: [
         { name: "JEJU_02.JPG", src: "images/JEJU_02.jpg" },
-        { name: "JEJU_03.JPG", src: "images/JEJU_03.jpg", top: 60 },
-        { name: "JEJU_04.JPG", src: "images/JEJU_04.jpg", top: 60 },
+        { name: "JEJU_03.JPG", src: "images/JEJU_03.jpg", bleed: true, top: 60 },
+        { name: "JEJU_04.JPG", src: "images/JEJU_04.jpg", bleed: true, top: 60 },
         { text: "The resort follows the volcanic coastline of Jungmun, placing the hotel tower on higher ground and letting the condominium wing step down along the cliff edge. Low, green-roofed pavilions sit between them, so the buildings read as part of the terraced landscape rather than a single mass. Working in a Revit model that included the surrounding terrain, the massing, levels and views toward the sea were coordinated across the whole site.", left: true },
-        { name: "JEJU_07.JPG", src: "images/JEJU_07.jpg", top: 100, width: "68%", right: true },
-        { name: "JEJU_06.JPG", src: "images/JEJU_06.jpg", top: 24, width: "68%", right: true, labels: [["Built the architectural and structural Revit models", 0, 105, "role"]] },
-        { name: "JEJU_05.JPG", src: "images/JEJU_05.jpg", top: 200, labels: [["Co-drafted the architectural drawings", 4.8, 100.5, "role"]] }
+        { name: "JEJU_07.JPG", src: "images/JEJU_07.jpg", bleed: true, top: 100, width: "68%", right: true },
+        { name: "JEJU_06.JPG", src: "images/JEJU_06.jpg", bleed: true, top: 24, width: "68%", right: true, labels: [["Built the architectural and structural Revit models", 0, 105, "role"]] },
+        { name: "JEJU_05.JPG", src: "images/JEJU_05.jpg", crop: [0.0590, 0.0092, 0.9495, 0.9915, 1.4144], top: 200, labels: [["Co-drafted the architectural drawings", 4.8, 100.5, "role"]] }
       ]
     },
     "Gapyeong Uae-gwan Renewal": {
@@ -612,7 +616,7 @@
       text: [],
       images: [
         { name: "GAPYEONG_02.JPG", src: "images/GAPYEONG_02.jpg" },
-        { name: "GAPYEONG_03.JPG", src: "images/GAPYEONG_03.jpg", top: 140, width: "67.63%", left: true }
+        { name: "GAPYEONG_03.JPG", src: "images/GAPYEONG_03.jpg", crop: [0.0033, 0.0070, 0.7283, 0.9965, 0.4881], top: 140, width: "67.63%", left: true }
       ]
     },
     "Incheon Museum Park": {
@@ -893,7 +897,7 @@
 
   document.getElementById("detail").addEventListener("click", e => {
     const img = e.target.closest(".detail-media img");
-    if (!img || !matchMedia("(max-width: 720px)").matches || e.currentTarget.dataset.page !== "chungnam-arts-center") return;
+    if (!img || !matchMedia("(max-width: 720px)").matches) return;
     const lb = document.createElement("div");
     lb.className = "lightbox";
     lb.innerHTML = `<img src="${img.getAttribute("src")}" alt=""><button aria-label="Close">×</button>`;
