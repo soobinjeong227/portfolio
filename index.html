@@ -214,6 +214,11 @@
     body .panel h2 { font-size: 10.4px; }
     body .panel p { font-size: clamp(14.4px, 1.44vw, 19.2px); }
     body .panel ul { font-size: 12px; }
+    /* Information right column: one weight step bolder, light grays darker (hard to read on iPad) */
+    body .panel > div:nth-child(2) { font-weight: 500; }
+    body .panel > div:nth-child(2) h2 { font-weight: 500; color: #6f6f6f; }
+    body .panel > div:nth-child(2) .cv .meta { font-weight: 400; color: #6f6f6f; }
+    body .panel > div:nth-child(2) .cv .team { color: #444; }
   }
 
 
