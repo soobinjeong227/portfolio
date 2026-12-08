@@ -207,6 +207,8 @@
     .pn a { font-size: clamp(16px, 1.728vw, 23.2px); }
     /* side margins (12px page pad + 11vw) halved: 6px + 5.5vw total */
     .detail-head, .detail-media { padding: 0 calc(5.5vw - 6px); }
+    /* school projects: a little more margin (~88px instead of ~72px on an 11" iPad) */
+    #detail[data-kind=academic] .detail-head, #detail[data-kind=academic] .detail-media { padding: 0 calc(6.9vw - 6px); }
   }
 
   /* phone: tap an image to see it full screen (pinch to zoom) */
@@ -1001,6 +1003,7 @@
       </div>
       <nav class="pn">${prev ? `<a class="prev" href="#${slug(prev)}"><span class="meta">Previous project</span><span>← ${prev}</span></a>` : ""}${next ? `<a class="next" href="#${slug(next)}"><span class="meta">Next project</span><span>${next} →</span></a>` : ""}</nav>`;
     detail.dataset.page = slug(name);
+    detail.dataset.kind = years[name]?.startsWith("Academic") ? "academic" : "";
     home.hidden = true; detail.hidden = false;
     scrollTo(0, 0);
     detail.querySelectorAll(".reveal").forEach(n => io.observe(n));
