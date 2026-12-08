@@ -205,6 +205,8 @@
     .detail-head p, .detail-media .media-text, .detail-media .media-note, .detail-media .beside p, .detail-media .media-label.role { font-size: 12px; }
     .detail-media .media-label, .pn .meta { font-size: 10.4px; }
     .pn a { font-size: clamp(16px, 1.728vw, 23.2px); }
+    /* side margins (12px page pad + 11vw) halved: 6px + 5.5vw total */
+    .detail-head, .detail-media { padding: 0 calc(5.5vw - 6px); }
   }
 
   /* phone: tap an image to see it full screen (pinch to zoom) */
