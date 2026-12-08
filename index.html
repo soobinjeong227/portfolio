@@ -193,7 +193,6 @@
     .detail-media figure.crop .media { display: block; aspect-ratio: var(--ar); }
     .detail-media figure.crop .media img { width: var(--iw) !important; max-width: none; height: auto; margin: var(--mt) 0 0 var(--ml) !important; }
     .detail-media figure.crop .media-label { right: var(--pr) !important; top: var(--pt) !important; }
-    .detail-media img { cursor: zoom-in; }
     .detail-media figure.cn04 { width: 90% !important; justify-self: center !important; margin-top: 80px !important; }
     .detail-media figure.cn11 .mwrap { width: 90%; margin: 0 auto; }
   }
@@ -213,10 +212,6 @@
     .grid { gap: calc(var(--gap) * .75); }
   }
 
-  /* phone: tap an image to see it full screen (pinch to zoom) */
-  .lightbox { position: fixed; inset: 0; z-index: 100; background: #fff; display: flex; align-items: center; justify-content: center; overflow: auto; touch-action: pinch-zoom pan-x pan-y; animation: fadeIn .25s both; }
-  .lightbox img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
-  .lightbox button { position: fixed; top: 10px; right: 12px; font-size: 28px; line-height: 1; padding: 6px 8px; }
 
   /* Column switch: phones only (PC/iPad always 4 columns) */
   .density { display: none; gap: 4px; }
@@ -953,16 +948,6 @@
   }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach(n => io.observe(n));
 
-  document.getElementById("detail").addEventListener("click", e => {
-    const img = e.target.closest(".detail-media img");
-    if (!img || !matchMedia("(max-width: 720px)").matches) return;
-    const lb = document.createElement("div");
-    lb.className = "lightbox";
-    lb.innerHTML = `<img src="${img.getAttribute("src")}" alt=""><button aria-label="Close">×</button>`;
-    lb.onclick = () => lb.remove();
-    document.body.append(lb);
-  });
-  addEventListener("hashchange", () => document.querySelector(".lightbox")?.remove());
 
   // Project pages: #slug shows the page, anything else shows home
   const home = document.getElementById("home"), detail = document.getElementById("detail");
