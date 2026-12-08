@@ -222,7 +222,7 @@
     /* Information: gap between About and the right column halved (13vw -> 6.5vw) so About lines run longer */
     body .panel { column-gap: 6.5vw; }
     /* right column starts 40px further right (640 -> 600px wide; right edge unchanged) */
-    @media (min-width: 1025px) { body .panel { grid-template-columns: 1fr minmax(0, 600px); } }
+    @media (min-width: 1025px) { body .panel { grid-template-columns: 1fr minmax(0, 600px); } body .panel p { max-width: none; } }
   }
 
 
