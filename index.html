@@ -59,6 +59,7 @@
     color: #fff; font-size: 18px; text-align: center; padding: 16px; opacity: 0; transition: opacity .45s; }
   .reel .over > span:first-child { font-size: 20px; font-weight: 550; letter-spacing: -0.01em; }
   .reel .over .meta { font-size: 14px; opacity: .8; }
+  .tb { display: none; } /* line break shown only on iPad */
   .badge { position: absolute; top: 0; right: 0; z-index: 1; background: #333; color: #fff; font-size: 11.2px; font-weight: 400; letter-spacing: .06em; line-height: 1; padding: 4px 9.6px; }
   /* hover: grows from the centre, image blurs, name + years appear on it */
   .reel figure:hover { position: relative; z-index: 1; }
@@ -217,8 +218,9 @@
     /* Information right column: one weight step bolder, light grays darker (hard to read on iPad) */
     body .panel > div:nth-child(2) { font-weight: 500; }
     body .panel > div:nth-child(2) h2 { font-size: 13px; font-weight: 500; color: var(--fg); position: relative; top: 4px; }
-    body .panel > div:nth-child(2) .cv .meta { font-weight: 400; color: #6f6f6f; text-wrap: wrap; }
+    body .panel > div:nth-child(2) .cv .meta { font-weight: 400; color: #6f6f6f; }
     body .panel > div:nth-child(2) .cv .team { color: #444; }
+    .tb { display: inline; }
     /* Information: gap between About and the right column halved (13vw -> 6.5vw) so About lines run longer */
     body .panel { column-gap: 5vw; }
     /* About column sized so its first line ends with "professional"; right column fills the rest, right margin unchanged */
@@ -421,7 +423,7 @@
     </ul>
     <h2>Experience</h2>
     <ul class="cv">
-      <li><span>SIAPLAN Architects &amp; Planners, Seoul<span class="meta">Architectural Designer / BIM Coordinator</span><span class="team">Technical Session / BIM Team, 2023 – 2026</span><span class="meta">Revit design development and construction documentation; led architectural and structural BIM coordination, clash detection and model&nbsp;QA/QC.</span><span class="team">Design Competition Team, 2021 – 2022</span><span class="meta">Competition design development, competition reports and presentation materials.</span></span><span class="meta">2021.01 – 2026.03</span></li>
+      <li><span>SIAPLAN Architects &amp; Planners, Seoul<span class="meta">Architectural Designer / BIM Coordinator</span><span class="team">Technical Session / BIM Team, 2023 – 2026</span><span class="meta">Revit design development and construction documentation; led architectural and<br class="tb"> structural BIM coordination, clash detection and model&nbsp;QA/QC.</span><span class="team">Design Competition Team, 2021 – 2022</span><span class="meta">Competition design development, competition reports and presentation materials.</span></span><span class="meta">2021.01 – 2026.03</span></li>
       <li><span>Changjo Architects, Seoul<span class="meta">Architectural Assistant: facade design development and presentation materials.</span></span><span class="meta">2020.11</span></li>
       <li><span>SAMOO Architects &amp; Engineers, Seoul<span class="meta">Architectural Intern: supported design development and construction&nbsp;documentation.</span></span><span class="meta">2018.01 – 2018.02</span></li>
     </ul>
