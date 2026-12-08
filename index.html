@@ -221,8 +221,8 @@
     body .panel > div:nth-child(2) .cv .team { color: #444; }
     /* Information: gap between About and the right column halved (13vw -> 6.5vw) so About lines run longer */
     body .panel { column-gap: 6.5vw; }
-    /* right column starts 48px further right; right margin unchanged (column 640 -> 592px) */
-    @media (min-width: 1025px) { body .panel { grid-template-columns: 1fr minmax(0, 592px); } body .panel p { max-width: none; } }
+    /* About column sized so its first line ends with "professional"; right column fills the rest, right margin unchanged */
+    @media (min-width: 1025px) { body .panel { grid-template-columns: 35vw 1fr; } body .panel p { max-width: none; } }
   }
 
 
