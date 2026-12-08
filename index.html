@@ -221,8 +221,8 @@
     body .panel > div:nth-child(2) .cv .team { color: #444; }
     /* Information: gap between About and the right column halved (13vw -> 6.5vw) so About lines run longer */
     body .panel { column-gap: 6.5vw; }
-    /* right column shifted 40px right at the same width (its line breaks stay as before) */
-    @media (min-width: 1025px) { body .panel { padding-right: calc(5vw - 40px); } body .panel p { max-width: none; } }
+    /* right column pushed to the page right margin (menu edge) at the same width (its line breaks stay as before) */
+    @media (min-width: 1025px) { body .panel { padding-right: var(--pad); } body .panel p { max-width: none; } }
   }
 
 
