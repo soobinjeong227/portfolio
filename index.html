@@ -66,10 +66,10 @@
   .reel figure:hover .ph { transform: scale(1.07); }
   .reel figure:hover .ph img { filter: blur(3px) brightness(.75); transform: scale(1.06); }
   .reel figure:hover .over { opacity: 1; }
-  /* PC: reel thumbnails same size and same top as the Projects grid (4 columns, 4:3); top offset = section heading + project bar */
+  /* PC: reel thumbnails start at the same top as the Projects grid (offset = section heading + project bar); gap between them 8 -> 6px */
   @media (min-width: 721px) and (pointer: fine) {
-    .reel { container-type: inline-size; margin-top: 0; padding-top: calc(1.1 * clamp(17px, 1.05vw, 20px) + 1.35 * clamp(14px, 0.85vw, 16px) + 11px); }
-    .reel .ph img { height: calc((100cqw - 2 * var(--pad) - 3 * var(--gap)) * 3 / 16); }
+    .reel { margin-top: 0; padding-top: calc(1.1 * clamp(17px, 1.05vw, 20px) + 1.35 * clamp(14px, 0.85vw, 16px) + 11px); }
+    .reel-track { gap: 6px; }
   }
   /* Projects page (#projects): intro + grid; home: intro + reel */
   /* intro text: .hm on home, .pj on the Projects page */
