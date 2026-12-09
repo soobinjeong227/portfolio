@@ -278,6 +278,11 @@
   .panel h2.contact { margin-top: 72px; margin-bottom: 4px; }
   /* desktop: resume column keeps 640px, same margin on both outer sides */
   @media (min-width: 1025px) { .panel { grid-template-columns: 1fr minmax(0, 640px); column-gap: 13vw; padding-left: 5vw; padding-right: 5vw; } }
+  /* PC: right column starts at ~47% of the screen (just right of About), About text 2px smaller */
+  @media (min-width: 1025px) and (pointer: fine) {
+    .panel { grid-template-columns: 1fr 48vw; column-gap: 5vw; }
+    .panel p { font-size: clamp(16px, calc(1.8vw - 2px), 22px); }
+  }
   .panel .cv li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px solid #e6e6e6; line-height: 1.4; }
   .panel .cv li > span:first-child .meta { display: block; margin-top: 2px; }
   .panel .cv .meta { color: var(--muted); font-weight: 300; text-wrap: pretty; }
