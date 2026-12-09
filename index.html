@@ -225,13 +225,13 @@
     /* reel and Projects first row start at the same line, midway between their old tops (reel +18px, Projects -18px; reel bottom space -18px so the screen fit is unchanged) */
     .reel { margin-top: 0; padding: 30px 0 calc(8svh - 18px); }
     body.view-projects #project-list { margin-top: -18px; }
-    .reel .ph img { height: 40svh; }
+    .reel .ph img { height: 38svh; } /* 95% of 40svh: user wanted the reel a touch smaller, top line unchanged */
     .reel-track { gap: calc(var(--gap) * .75); } /* reel gaps at 3/4: 8 -> 6px landscape, 10 -> 7.5px portrait */
     /* landscape: home reel and Projects grid (default 3 columns) share one height, halfway between the reel's 40svh and a 4:3 tile ((100vw - 36px)/4) */
     @media (orientation: landscape) {
       body { --th: calc(20svh + (100vw - 36px) / 8); }
       .intro { height: calc(100svh - var(--th) - 12px - 8svh); }
-      .reel .ph img { height: var(--th); }
+      .reel .ph img { height: calc(var(--th) * .95); }
       .grid[data-cols="3"] .media { aspect-ratio: auto !important; height: var(--th); }
     }
     /* Information page text at 0.8x */
