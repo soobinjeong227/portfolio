@@ -371,7 +371,7 @@
   @media (max-width: 600px) {
     .intro { min-height: 52vh; align-items: flex-end; padding-bottom: calc(14vh + 26px); } /* +26px: intro text a little higher */
     /* Projects: first thumbnail top at the same height as the home reel image top (reel: -5vh + 34px margin, 40px padding) */
-    body.view-projects #project-list { margin-top: calc(-5vh + 2px); }
+    body.view-projects #project-list { margin-top: calc(-5vh + 15px); }
     .intro p { font-size: 19px; }
     .reel { margin-top: calc(-5vh + 34px); } /* phones: reel 24px lower */
     .reel-track { gap: 5px; } /* phones: reel gaps 10 -> 5px */
@@ -390,7 +390,10 @@
     .grid.two figcaption { padding: 0; font-size: 9px; }
     .grid.two .badge { font-size: 9px; padding: 2.4px 6.1px; }
     figcaption { font-size: 10px; }
-    .project-title { flex-wrap: wrap; }
+    .project-title { flex-wrap: wrap; row-gap: 1px; }
+    /* section heading + title lines closer together and closer to the image (user); image top kept level with the home reel */
+    .section-heading + .project-bar { padding-top: 1px; }
+    .project-bar { padding-bottom: 2px; margin-bottom: 2px; }
     .desc p { font-size: 14px; }
     .menu nav > * { font-size: 34px; }
     .panel p { font-size: 19px; }
