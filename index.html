@@ -210,7 +210,7 @@
     /* school projects: a little more margin (~85px instead of ~72px on an 11" iPad) */
     #detail[data-kind=academic] .detail-head, #detail[data-kind=academic] .detail-media { padding: 0 calc(7.12vw - 12px); }
     /* Projects page grid: gaps between thumbnails at 3/4 */
-    .grid { gap: calc(var(--gap) * .75); }
+    .grid { gap: calc(var(--gap) * .75); --cols: 3; }
     /* Home: intro + reel fit the visible screen (svh = height with Safari bars); text centered between menu and reel, white space under the reel */
     .intro { min-height: 0; height: calc(100svh - 40svh - 12px - 5svh); padding: 42px var(--pad) 0; }
     .reel { margin-top: 0; padding: 12px 0 5svh; }
