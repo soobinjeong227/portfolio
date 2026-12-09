@@ -239,6 +239,8 @@
     body .panel h2 { font-size: 10.4px; }
     body .panel p { font-size: clamp(14.4px, 1.44vw, 19.2px); }
     body .panel ul { font-size: 12px; }
+    body .panel > div:first-child h2 { font-size: 11.4px; } /* About / Contact labels +1px */
+    body .panel > div:first-child ul { font-size: 13px; } /* contact lines +1px */
     /* Information right column: one weight step bolder, light grays darker (hard to read on iPad) */
     body .panel > div:nth-child(2) { font-weight: 500; }
     body .panel > div:nth-child(2) h2 { font-size: 13px; font-weight: 500; color: var(--fg); position: relative; top: 4px; }
