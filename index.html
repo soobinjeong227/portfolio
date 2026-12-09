@@ -400,8 +400,8 @@
 
 <main id="home">
   <section class="intro">
-    <p class="hm">A collection of moments, ideas and experiences that have shaped ten years of my journey in architecture.</p>
-    <p class="pj">Professional and academic works, spanning concept design, BIM&nbsp;coordination and construction documents.</p>
+    <p class="hm">A collection of moments, ideas | and experiences that have shaped | ten years of my journey in architecture.</p>
+    <p class="pj">Professional and academic works, | spanning concept design, BIM&nbsp;coordination | and construction documents.</p>
   </section>
 
   <section class="reel" aria-label="Projects"><div class="reel-track"></div></section>
@@ -944,7 +944,7 @@
   // Intro: split into words and stagger them up
   const intro = document.querySelector(".intro");
   intro.querySelectorAll("p").forEach(ip => ip.innerHTML = ip.textContent.trim().split(/[ \n\t]+/) // &nbsp; keeps words together
-    .map((w, i) => `<span class="w"><span style="--d:${200 + i * 45}ms">${w}</span></span>`).join(" "));
+    .map((w, i) => w === "|" ? "<br>" : `<span class="w"><span style="--d:${200 + i * 45}ms">${w}</span></span>`).join(" "));
   requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add("in")));
 
   // Home reel: every grid thumbnail at its own ratio, doubled so the loop is seamless
