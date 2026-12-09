@@ -222,7 +222,9 @@
     .grid { gap: calc(var(--gap) * .75); --cols: 3; } /* iPad starts at 3 columns */
     /* Home: intro + reel fit the visible screen (svh = height with Safari bars); text centered between menu and reel, white space under the reel */
     .intro { min-height: 0; height: calc(100svh - 40svh - 12px - 8svh); padding: 42px var(--pad) 0; }
-    .reel { margin-top: 0; padding: 12px 0 8svh; }
+    /* reel and Projects first row start at the same line, midway between their old tops (reel +18px, Projects -18px; reel bottom space -18px so the screen fit is unchanged) */
+    .reel { margin-top: 0; padding: 30px 0 calc(8svh - 18px); }
+    body.view-projects #project-list { margin-top: -18px; }
     .reel .ph img { height: 40svh; }
     .reel-track { gap: calc(var(--gap) * .75); } /* reel gaps at 3/4: 8 -> 6px landscape, 10 -> 7.5px portrait */
     /* landscape: home reel and Projects grid (default 3 columns) share one height, halfway between the reel's 40svh and a 4:3 tile ((100vw - 36px)/4) */
