@@ -218,6 +218,13 @@
     .intro { min-height: 0; height: calc(100svh - 40svh - 12px - 8svh); padding: 42px var(--pad) 0; }
     .reel { margin-top: 0; padding: 12px 0 8svh; }
     .reel .ph img { height: 40svh; }
+    /* landscape: home reel and Projects grid (default 3 columns) share one height, halfway between the reel's 40svh and a 4:3 tile ((100vw - 36px)/4) */
+    @media (orientation: landscape) {
+      body { --th: calc(20svh + (100vw - 36px) / 8); }
+      .intro { height: calc(100svh - var(--th) - 12px - 8svh); }
+      .reel .ph img { height: var(--th); }
+      .grid[data-cols="3"] .media { aspect-ratio: auto !important; height: var(--th); }
+    }
     /* Information page text at 0.8x */
     body .panel h2 { font-size: 10.4px; }
     body .panel p { font-size: clamp(14.4px, 1.44vw, 19.2px); }
@@ -903,7 +910,7 @@
         ${p.projects ? `<ul class="plist">${p.projects.map(([n, phase, yr, note]) =>
           `<li><span>${link(n, n + (PAGES[n] ? " ↗" : ""))}</span><span class="meta">${phase}</span><span class="meta">${yr}</span><span class="note">${note}</span></li>`).join("")}</ul>` : ""}
       </div></div>
-      <div class="grid">
+      <div class="grid" data-cols="${bigStart}">
         ${p.items.map((it, i) => {
           const item = typeof it === "string" ? { name: it } : it;
           const ratio = item.ratio || "4/3";
@@ -926,7 +933,7 @@
         // one choice for every section (Professional, Freelance, Academic)
         const big = b.parentElement.classList.contains("big"); // iPad/PC: 2/3/4 columns; phones: 1/2
         document.querySelectorAll("#project-list .grid").forEach(g => {
-          if (big) g.style.setProperty("--cols", b.dataset.cols);
+          if (big) { g.style.setProperty("--cols", b.dataset.cols); g.dataset.cols = b.dataset.cols; }
           else { g.style.setProperty("--mcols", b.dataset.cols); g.classList.toggle("two", b.dataset.cols === "2"); }
         });
         document.querySelectorAll(big ? ".density.big button" : ".density.small button").forEach(x => x.classList.toggle("active", x.dataset.cols === b.dataset.cols));
