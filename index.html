@@ -248,7 +248,7 @@
     body .panel > div:nth-child(2) .cv .team { color: #444; }
     .tb { display: inline; }
     /* Information: gap between About and the right column halved (13vw -> 6.5vw) so About lines run longer */
-    body .panel { column-gap: 5vw; }
+    body .panel { column-gap: 2.5vw; } /* 5vw -> 2.5vw: spec column starts ~30px further left */
     /* About column sized so its first line ends with "professional"; right column fills the rest, right margin unchanged */
     @media (min-width: 1025px) { body .panel { grid-template-columns: calc(26.6 * clamp(14.4px, 1.44vw, 19.2px)) 1fr; } body .panel p { max-width: none; } } /* About column = 26.6em of its text, the same text-to-width ratio as PC, so lines break as on PC */
   }
