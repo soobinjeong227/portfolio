@@ -59,7 +59,7 @@
     color: #fff; font-size: 18px; text-align: center; padding: 16px; opacity: 0; transition: opacity .45s; }
   .reel .over > span:first-child { font-size: 20px; font-weight: 550; letter-spacing: -0.01em; }
   .reel .over .meta { font-size: 14px; opacity: .8; }
-  .tb { display: none; } /* line break shown only on iPad */
+  .tb, .ipl { display: none; } /* line breaks shown only on iPad (.ipl: iPad landscape About) */
   .badge { position: absolute; top: 0; right: 0; z-index: 1; background: #333; color: #fff; font-size: 11.2px; font-weight: 400; letter-spacing: .06em; line-height: 1; padding: 4px 9.6px; }
   /* hover: grows from the centre, image blurs, name + years appear on it */
   .reel figure:hover { position: relative; z-index: 1; }
@@ -247,10 +247,11 @@
     body .panel > div:nth-child(2) .cv .meta { font-weight: 400; color: #6f6f6f; }
     body .panel > div:nth-child(2) .cv .team { color: #444; }
     .tb { display: inline; }
+    @media (min-width: 1025px) { .ipl { display: inline; } } /* About: user's hand-set lines on iPad (Safari) */
     /* Information: gap between About and the right column halved (13vw -> 6.5vw) so About lines run longer */
     body .panel { column-gap: 2.5vw; } /* 5vw -> 2.5vw: spec column starts ~30px further left */
     /* About column sized so its first line ends with "professional"; right column fills the rest, right margin unchanged */
-    @media (min-width: 1025px) { body .panel { grid-template-columns: calc(26.9 * clamp(14.4px, 1.44vw, 19.2px)) 1fr; } body .panel p { max-width: none; } } /* About column = 26.6em of its text, the same text-to-width ratio as PC, so lines break as on PC */
+    @media (min-width: 1025px) { body .panel { grid-template-columns: calc(26.6 * clamp(14.4px, 1.44vw, 19.2px)) 1fr; } body .panel p { max-width: none; } } /* About column = 26.6em of its text, the same text-to-width ratio as PC, so lines break as on PC */
   }
 
 
@@ -276,8 +277,6 @@
   .panel ul { list-style: none; font-size: 15px; line-height: 1.6; }
   .panel > div > ul { margin-bottom: 36px; }
   .panel p { text-wrap: pretty; hyphens: manual; }
-  /* About on PC + iPad landscape: plain wrapping so Safari's 'pretty' doesn't push words down (breaks stay professional|through|and, for|structural|architectural, Design|Avery) */
-  @media (min-width: 1025px) { .panel p { text-wrap: wrap; } }
   .panel .cv { border-top: 1px solid #e6e6e6; }
   .panel h2.contact { margin-top: 72px; margin-bottom: 4px; }
   /* desktop: resume column keeps 640px, same margin on both outer sides */
@@ -285,7 +284,7 @@
   /* PC Information follows the iPad version: About column 35vw (fills it), gap 5vw, About text 2px smaller;
      right column one weight bolder, darker grays, black headings 1px above body */
   @media (min-width: 1025px) and (pointer: fine) {
-    .panel { grid-template-columns: calc(26.9 * clamp(16px, calc(1.8vw - 2px), 22px)) 1fr; column-gap: 5vw; } /* About column = 26.6em of its text (same as iPad) so lines break the same on every screen */
+    .panel { grid-template-columns: calc(26.6 * clamp(16px, calc(1.8vw - 2px), 22px)) 1fr; column-gap: 5vw; } /* About column = 26.6em of its text (same as iPad) so lines break the same on every screen */
     .panel p { font-size: clamp(16px, calc(1.8vw - 2px), 22px); max-width: none; }
     /* halfway between the old PC look and the iPad (iPad's was too dark on PC) */
     .panel > div:nth-child(2) { font-weight: 450; }
@@ -456,8 +455,8 @@
   <div>
     <h2>About</h2>
     <p>Architect licensed in Korea with 5+ years of professional experience spanning early concept design through construction documentation on both residential and non‑residential building projects.</p>
-    <p>Three years of BIM experience using Autodesk Revit for construction documentation and architectural and structural coordination, plus two years of experience in architectural design competitions.</p>
-    <p>Currently pursuing an M.S. in Advanced Architectural Design at&nbsp;Columbia University GSAPP in New York as an Avery Scholarship recipient.</p>
+    <p>Three years of BIM experience using Autodesk Revit <br class="ipl">for construction documentation and architectural and <br class="ipl">structural coordination, plus two years of experience <br class="ipl">in architectural design competitions.</p>
+    <p>Currently pursuing an M.S. in Advanced Architectural <br class="ipl">Design at&nbsp;Columbia University GSAPP in New York <br class="ipl">as an Avery Scholarship recipient.</p>
     <h2 class="contact">Contact</h2>
     <ul>
       <li>New York, NY</li>
