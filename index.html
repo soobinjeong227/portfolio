@@ -250,7 +250,7 @@
     /* Information: gap between About and the right column halved (13vw -> 6.5vw) so About lines run longer */
     body .panel { column-gap: 2.5vw; } /* 5vw -> 2.5vw: spec column starts ~30px further left */
     /* About column sized so its first line ends with "professional"; right column fills the rest, right margin unchanged */
-    @media (min-width: 1025px) { body .panel { grid-template-columns: calc(26.6 * clamp(14.4px, 1.44vw, 19.2px)) 1fr; } body .panel p { max-width: none; } } /* About column = 26.6em of its text, the same text-to-width ratio as PC, so lines break as on PC */
+    @media (min-width: 1025px) { body .panel { grid-template-columns: calc(26.9 * clamp(14.4px, 1.44vw, 19.2px)) 1fr; } body .panel p { max-width: none; } } /* About column = 26.6em of its text, the same text-to-width ratio as PC, so lines break as on PC */
   }
 
 
@@ -276,6 +276,8 @@
   .panel ul { list-style: none; font-size: 15px; line-height: 1.6; }
   .panel > div > ul { margin-bottom: 36px; }
   .panel p { text-wrap: pretty; hyphens: manual; }
+  /* About on PC + iPad landscape: plain wrapping so Safari's 'pretty' doesn't push words down (breaks stay professional|through|and, for|structural|architectural, Design|Avery) */
+  @media (min-width: 1025px) { .panel p { text-wrap: wrap; } }
   .panel .cv { border-top: 1px solid #e6e6e6; }
   .panel h2.contact { margin-top: 72px; margin-bottom: 4px; }
   /* desktop: resume column keeps 640px, same margin on both outer sides */
@@ -283,7 +285,7 @@
   /* PC Information follows the iPad version: About column 35vw (fills it), gap 5vw, About text 2px smaller;
      right column one weight bolder, darker grays, black headings 1px above body */
   @media (min-width: 1025px) and (pointer: fine) {
-    .panel { grid-template-columns: calc(26.6 * clamp(16px, calc(1.8vw - 2px), 22px)) 1fr; column-gap: 5vw; } /* About column = 26.6em of its text (same as iPad) so lines break the same on every screen */
+    .panel { grid-template-columns: calc(26.9 * clamp(16px, calc(1.8vw - 2px), 22px)) 1fr; column-gap: 5vw; } /* About column = 26.6em of its text (same as iPad) so lines break the same on every screen */
     .panel p { font-size: clamp(16px, calc(1.8vw - 2px), 22px); max-width: none; }
     /* halfway between the old PC look and the iPad (iPad's was too dark on PC) */
     .panel > div:nth-child(2) { font-weight: 450; }
