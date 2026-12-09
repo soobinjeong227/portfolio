@@ -278,10 +278,15 @@
   .panel h2.contact { margin-top: 72px; margin-bottom: 4px; }
   /* desktop: resume column keeps 640px, same margin on both outer sides */
   @media (min-width: 1025px) { .panel { grid-template-columns: 1fr minmax(0, 640px); column-gap: 13vw; padding-left: 5vw; padding-right: 5vw; } }
-  /* PC: right column starts at ~47% of the screen (just right of About), About text 2px smaller */
+  /* PC Information follows the iPad version: About column 35vw (fills it), gap 5vw, About text 2px smaller;
+     right column one weight bolder, darker grays, black headings 1px above body */
   @media (min-width: 1025px) and (pointer: fine) {
-    .panel { grid-template-columns: 1fr 48vw; column-gap: 5vw; }
-    .panel p { font-size: clamp(16px, calc(1.8vw - 2px), 22px); }
+    .panel { grid-template-columns: 35vw 1fr; column-gap: 5vw; }
+    .panel p { font-size: clamp(16px, calc(1.8vw - 2px), 22px); max-width: none; }
+    .panel > div:nth-child(2) { font-weight: 500; }
+    .panel > div:nth-child(2) h2 { font-size: 16px; font-weight: 500; color: var(--fg); position: relative; top: 4px; }
+    .panel > div:nth-child(2) .cv .meta { font-weight: 400; color: #6f6f6f; }
+    .panel > div:nth-child(2) .cv .team { color: #444; }
   }
   .panel .cv li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px solid #e6e6e6; line-height: 1.4; }
   .panel .cv li > span:first-child .meta { display: block; margin-top: 2px; }
