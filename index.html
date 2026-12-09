@@ -220,7 +220,7 @@
     /* school projects: a little more margin (~85px instead of ~72px on an 11" iPad) */
     #detail[data-kind=academic] .detail-head, #detail[data-kind=academic] .detail-media { padding: 0 calc(7.12vw - 12px); }
     /* Projects page grid: gaps between thumbnails at 3/4 */
-    .grid { gap: calc(var(--gap) * .75); --cols: 3; } /* iPad starts at 3 columns */
+    .grid { gap: calc(var(--gap) * .75); --cols: 4; } /* iPad starts at 4 columns */
     /* Home: intro + reel fit the visible screen (svh = height with Safari bars); text centered between menu and reel, white space under the reel */
     .intro { min-height: 0; height: calc(100svh - 40svh - 12px - 8svh); padding: 42px var(--pad) 0; }
     /* reel and Projects first row start at the same line, midway between their old tops (reel +18px, Projects -18px; reel bottom space -18px so the screen fit is unchanged) */
@@ -906,7 +906,7 @@
   const link = (name, inner) => PAGES[name] ? `<a href="#${slug(name)}">${inner}</a>` : inner;
 
   const root = document.getElementById("project-list");
-  const bigStart = matchMedia("(min-width: 721px) and (hover: none) and (pointer: coarse)").matches ? 3 : 4; // iPad 3, PC 4
+  const bigStart = 4; // iPad and PC start at 4 columns
   const densityIcon = (n, on) => `<button data-cols="${n}" aria-label="${n} columns"${n === on ? ' class="active"' : ""} style="--n:${n}">${"<span></span>".repeat(n)}</button>`;
 
   PROJECTS.forEach(p => {
