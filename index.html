@@ -69,7 +69,7 @@
   /* Projects page (#projects): intro + grid; home: intro + reel */
   /* intro text: .hm on home, .pj on the Projects page */
   .intro p.pj, body.view-projects .intro p.hm { display: none; }
-  body.view-projects .intro p.pj { display: block; }
+  body.view-projects .intro p.pj { display: block; text-wrap: balance; }
   body.view-projects .reel { display: none; }
   body:not(.view-projects) #project-list { display: none; }
 
@@ -401,7 +401,7 @@
 <main id="home">
   <section class="intro">
     <p class="hm">A collection of moments, ideas and experiences that have shaped ten years of my journey in architecture.</p>
-    <p class="pj">Soobin Jeong's ten years in architecture, from early design ideas to BIM models, told through the buildings that shaped them.</p>
+    <p class="pj">Selected works, from early design ideas to detailed BIM models and structural drawings.</p>
   </section>
 
   <section class="reel" aria-label="Projects"><div class="reel-track"></div></section>
