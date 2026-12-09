@@ -283,10 +283,11 @@
   @media (min-width: 1025px) and (pointer: fine) {
     .panel { grid-template-columns: 35vw 1fr; column-gap: 5vw; }
     .panel p { font-size: clamp(16px, calc(1.8vw - 2px), 22px); max-width: none; }
-    .panel > div:nth-child(2) { font-weight: 500; }
-    .panel > div:nth-child(2) h2 { font-size: 16px; font-weight: 500; color: var(--fg); position: relative; top: 4px; }
-    .panel > div:nth-child(2) .cv .meta { font-weight: 400; color: #6f6f6f; }
-    .panel > div:nth-child(2) .cv .team { color: #444; }
+    /* halfway between the old PC look and the iPad (iPad's was too dark on PC) */
+    .panel > div:nth-child(2) { font-weight: 450; }
+    .panel > div:nth-child(2) h2 { font-size: 16px; font-weight: 450; color: #444; position: relative; top: 4px; }
+    .panel > div:nth-child(2) .cv .meta { font-weight: 350; color: #858585; }
+    .panel > div:nth-child(2) .cv .team { color: #4c4c4c; }
   }
   .panel .cv li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; border-bottom: 1px solid #e6e6e6; line-height: 1.4; }
   .panel .cv li > span:first-child .meta { display: block; margin-top: 2px; }
