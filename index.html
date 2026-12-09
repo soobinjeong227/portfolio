@@ -70,6 +70,7 @@
   @media (min-width: 721px) and (pointer: fine) {
     .reel { margin-top: 0; padding-top: calc(1.1 * clamp(17px, 1.05vw, 20px) + 1.35 * clamp(14px, 0.85vw, 16px) + 11px); }
     .reel-track { gap: 6px; }
+    #project-list .grid { column-gap: 6px; } /* Projects grid: side gaps 8 -> 6px, same as the reel; row gaps unchanged */
     .intro { min-height: calc(54vh - 20px); padding: 90px var(--pad) 30px; } /* images 20px higher than before; padding 80/40 -> 90/30 moves the intro text 10px down */
   }
   /* Projects page (#projects): intro + grid; home: intro + reel */
