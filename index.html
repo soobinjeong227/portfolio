@@ -210,7 +210,7 @@
     /* school projects: a little more margin (~85px instead of ~72px on an 11" iPad) */
     #detail[data-kind=academic] .detail-head, #detail[data-kind=academic] .detail-media { padding: 0 calc(7.12vw - 12px); }
     /* Projects page grid: gaps between thumbnails at 3/4 */
-    .grid { gap: calc(var(--gap) * .75); --cols: 2; }
+    .grid { gap: calc(var(--gap) * .75); }
     /* Home: intro + reel fit the visible screen (svh = height with Safari bars); text centered between menu and reel, white space under the reel */
     .intro { min-height: 0; height: calc(100svh - 40svh - 12px - 5svh); padding: 42px var(--pad) 0; }
     .reel { margin-top: 0; padding: 12px 0 5svh; }
@@ -234,10 +234,11 @@
 
   /* Column switch: phones only (PC/iPad always 4 columns) */
   .density { display: none; gap: 4px; }
-  .density button { width: 14px; height: 12px; display: grid; gap: 1.5px; opacity: .3; }
+  .density button { width: 14px; height: 12px; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 1.5px; opacity: .3; }
   .density button.active { opacity: 1; }
   .density button span { background: var(--fg); }
-  .density [data-cols="2"] { grid-template-columns: repeat(2, 1fr); }
+  /* column switch: phones 1/2 (.small), iPad/PC 2/3/4 (.big, default 4) */
+  @media (min-width: 721px) { .density.big { display: flex; gap: 9px; } .density.big button { width: auto; grid-template-columns: repeat(var(--n), 3px); } }
 
 
   /* Info panel */
@@ -354,7 +355,7 @@
     .grid { grid-template-columns: repeat(var(--mcols, 1), 1fr) !important; gap: 12px 0; margin: 0 calc(-1 * var(--pad)); }
     .grid figcaption { padding: 0 6px; line-height: 1.2; }
     .grid .subhead { padding-left: var(--pad); padding-right: var(--pad); }
-    .density { display: flex; }
+    .density.small { display: flex; }
     .project-bar { position: static; margin-bottom: 4px; align-items: flex-end; }
     .density { margin-bottom: 4px; }
     .density button { width: 9px; height: 12px; }
@@ -871,7 +872,7 @@
   const link = (name, inner) => PAGES[name] ? `<a href="#${slug(name)}">${inner}</a>` : inner;
 
   const root = document.getElementById("project-list");
-  const densityIcon = n => `<button data-cols="${n}" aria-label="${n} columns"${n === 1 ? ' class="active"' : ""}>${"<span></span>".repeat(n)}</button>`;
+  const densityIcon = (n, on) => `<button data-cols="${n}" aria-label="${n} columns"${n === on ? ' class="active"' : ""} style="--n:${n}">${"<span></span>".repeat(n)}</button>`;
 
   PROJECTS.forEach(p => {
     const el = document.createElement("section");
@@ -883,7 +884,8 @@
           <span>${p.title},</span><span class="meta">${p.category}${p.heading || !p.year ? "" : `, ${p.year}`}</span>
           <button class="toggle" aria-label="Toggle description">+</button>
         </div>
-        <div class="density">${densityIcon(1)}${densityIcon(2)}</div>
+        <div class="density small">${densityIcon(1, 1)}${densityIcon(2, 1)}</div>
+        <div class="density big">${densityIcon(2, 4)}${densityIcon(3, 4)}${densityIcon(4, 4)}</div>
       </div>
       <div class="desc"><div>
         <p>${p.desc}</p>
@@ -911,11 +913,12 @@
         const before = figs.map(f => f.getBoundingClientRect());
         const top = b.getBoundingClientRect().top;
         // one choice for every section (Professional, Freelance, Academic)
+        const big = b.parentElement.classList.contains("big"); // iPad/PC: 2/3/4 columns; phones: 1/2
         document.querySelectorAll("#project-list .grid").forEach(g => {
-          g.style.setProperty("--mcols", b.dataset.cols);
-          g.classList.toggle("two", b.dataset.cols === "2");
+          if (big) g.style.setProperty("--cols", b.dataset.cols);
+          else { g.style.setProperty("--mcols", b.dataset.cols); g.classList.toggle("two", b.dataset.cols === "2"); }
         });
-        document.querySelectorAll(".density button").forEach(x => x.classList.toggle("active", x.dataset.cols === b.dataset.cols));
+        document.querySelectorAll(big ? ".density.big button" : ".density.small button").forEach(x => x.classList.toggle("active", x.dataset.cols === b.dataset.cols));
         window.scrollBy(0, b.getBoundingClientRect().top - top); // keep the tapped switch in place
         figs.forEach((f, i) => {
           const a = before[i], z = f.getBoundingClientRect();
