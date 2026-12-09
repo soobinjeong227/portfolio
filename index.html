@@ -69,7 +69,7 @@
   /* Projects page (#projects): intro + grid; home: intro + reel */
   /* intro text: .hm on home, .pj on the Projects page */
   .intro p.pj, body.view-projects .intro p.hm { display: none; }
-  body.view-projects .intro p.pj { display: block; text-wrap: balance; }
+  body.view-projects .intro p.pj { display: block; max-width: 20em; }
   body.view-projects .reel { display: none; }
   body:not(.view-projects) #project-list { display: none; }
 
@@ -401,7 +401,7 @@
 <main id="home">
   <section class="intro">
     <p class="hm">A collection of moments, ideas and experiences that have shaped ten years of my journey in architecture.</p>
-    <p class="pj">Selected works, from early design ideas to detailed BIM models and structural drawings.</p>
+    <p class="pj">Professional and academic works, spanning concept design, BIM&nbsp;coordination and construction documents.</p>
   </section>
 
   <section class="reel" aria-label="Projects"><div class="reel-track"></div></section>
@@ -771,6 +771,7 @@
       ],
       images: [
         { name: "ORL_01.JPG", src: "images/ORL_01.jpg" },
+        { name: "ORL_00.JPG", src: "images/ORL_00.jpg", top: 18 },
         { name: "ORL_02.JPG", src: "images/ORL_02.jpg", top: 18 },
         { name: "ORL_03.JPG", src: "images/ORL_03.jpg", top: 18 },
         { name: "ORL_04.JPG", src: "images/ORL_04.jpg", top: 18 },
@@ -795,6 +796,7 @@
       ],
       images: [
         { name: "OLH_01.JPG", src: "images/OLH_01.jpg" },
+        { name: "OLH_00.JPG", src: "images/OLH_00.jpg", top: 18 },
         { name: "OLH_02.JPG", src: "images/OLH_02.jpg", top: 18 },
         { name: "OLH_03.JPG", src: "images/OLH_03.jpg", top: 18 },
         { name: "OLH_04.JPG", src: "images/OLH_04.jpg", top: 18 },
@@ -817,6 +819,7 @@
       ],
       images: [
         { name: "AHLL_01.JPG", src: "images/AHLL_01.jpg" },
+        { name: "AHLL_00.JPG", src: "images/AHLL_00.jpg", top: 18 },
         { name: "AHLL_02.JPG", src: "images/AHLL_02.jpg", top: 18 },
         { name: "AHLL_03.JPG", src: "images/AHLL_03.jpg", top: 18 },
         { name: "AHLL_04.JPG", src: "images/AHLL_04.jpg", top: 18 }
@@ -837,6 +840,7 @@
       ],
       images: [
         { name: "AGCC_01.JPG", src: "images/AGCC_01.jpg" },
+        { name: "AGCC_00.JPG", src: "images/AGCC_00.jpg", top: 18 },
         { name: "AGCC_02.JPG", src: "images/AGCC_02.jpg", top: 18 },
         { name: "AGCC_03.JPG", src: "images/AGCC_03.jpg", top: 18 },
         { name: "AGCC_04.JPG", src: "images/AGCC_04.jpg", top: 18 }
@@ -939,7 +943,7 @@
 
   // Intro: split into words and stagger them up
   const intro = document.querySelector(".intro");
-  intro.querySelectorAll("p").forEach(ip => ip.innerHTML = ip.textContent.trim().split(/\s+/)
+  intro.querySelectorAll("p").forEach(ip => ip.innerHTML = ip.textContent.trim().split(/[ \n\t]+/) // &nbsp; keeps words together
     .map((w, i) => `<span class="w"><span style="--d:${200 + i * 45}ms">${w}</span></span>`).join(" "));
   requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add("in")));
 
