@@ -147,7 +147,7 @@
   .detail-hero { margin: 0 calc(-1 * var(--pad)) 56px; }
   .detail-hero img { display: block; width: 100%; height: auto; }
   /* desktop: hero fills the first screen below the header (52px = .detail top padding) */
-  @media (min-width: 721px) { .detail-hero img { height: calc(100svh - 52px); object-fit: cover; } .detail-hero.full img { height: auto; } }
+  @media (min-width: 721px) { .detail-hero img { height: calc(100svh - 52px); object-fit: cover; } }
   .detail-media { display: grid; gap: 24px; padding: 0 11vw; }
   .detail-media .media { aspect-ratio: auto; background: none; }
   .detail-media figure:hover .media img { transform: none; }
@@ -906,7 +906,7 @@
       ],
       text: [],
       images: [
-        { name: "GSAPP_02.JPG", src: "images/GSAPP_02.jpg", full: true } // full: whole image, not cropped to the first screen
+        { name: "GSAPP_02.JPG", src: "images/GSAPP_02.jpg" }
       ]
     },
     "Factory Renovation": {
@@ -1071,7 +1071,7 @@
     const thumb = (PROJECTS.flatMap(s => s.items || []).find(it => it.name === name) || {}).src;
     const i = allNames.indexOf(name), next = allNames[i + 1], prev = allNames[i - 1]; // no wrap: first has no prev, last has no next
     detail.innerHTML = `
-      ${pg.images[0] ? `<div class="detail-hero${pg.images[0].full ? " full" : ""}"><picture>${thumb ? `<source media="(max-width: 720px)" srcset="${thumb}">` : ""}<img src="${pg.images[0].src}" alt="${pg.images[0].name}"></picture></div>` : ""}
+      ${pg.images[0] ? `<div class="detail-hero"><picture>${thumb ? `<source media="(max-width: 720px)" srcset="${thumb}">` : ""}<img src="${pg.images[0].src}" alt="${pg.images[0].name}"></picture></div>` : ""}
       <div class="detail-head">
         <h1>${name}<span class="meta">${(r => r ? "Role: " + r[1] : row[2])(pg.info.find(([k]) => k === "Role"))}</span></h1>
         <div>
