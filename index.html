@@ -1097,11 +1097,11 @@
     scrollTo(0, 0);
     detail.querySelectorAll(".reveal").forEach(n => io.observe(n));
   }
-  // images[].cycle: step through the stacked images every 2 s
+  // images[].cycle: step through the stacked images every 2.5 s
   setInterval(() => document.querySelectorAll("#detail .media:has(.cyc)").forEach(m => {
     const c = [...m.querySelectorAll(".cyc")], i = c.findIndex(n => n.classList.contains("on"));
     c.forEach(n => n.classList.remove("on")); if (i + 1 < c.length) c[i + 1].classList.add("on");
-  }), 2000);
+  }), 2500);
   addEventListener("hashchange", route);
   route();
 
