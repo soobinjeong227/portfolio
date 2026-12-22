@@ -147,7 +147,7 @@
   /* cycle: extra images stacked on the first one, shown in turn */
   .media img.cyc { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .4s; }
   .media img.cyc.on { opacity: 1; }
-  .cyc-cap { display: none; } .cyc-cap span:not(.on) { display: none; } /* phone-only step captions (drawing captions are cropped off there) */
+  .cyc-cap { margin-top: 4px; font-size: 15px; text-align: center; } .cyc-cap span:not(.on) { display: none; } /* numbered step captions (drawings exported without their own captions) */
   .detail-hero { margin: 0 calc(-1 * var(--pad)) 56px; }
   .detail-hero img { display: block; width: 100%; height: auto; }
   /* desktop: hero fills the first screen below the header (52px = .detail top padding) */
@@ -210,7 +210,7 @@
     .detail-media figure.crop .media-label { right: var(--pr) !important; top: var(--pt) !important; }
     .detail-media figure.cn04 { width: 90% !important; justify-self: center !important; margin-top: 80px !important; }
     .detail-media figure.cn11 .mwrap { width: 90%; margin: 0 auto; }
-    .detail-media .cyc-cap { display: block; margin-top: 3px; font-size: 10px; line-height: 1.4; text-align: center; }
+    .detail-media .cyc-cap { margin-top: 3px; font-size: 10px; line-height: 1.4; }
     .detail-media figure.gs03 { width: 80% !important; justify-self: center !important; } /* Line of Sight process diagram: 4/5 frame on phones, drawing kept at full scale (crop) */
     #detail[data-page=line-of-sight] .detail-media { gap: 12px; --tk: .5; } /* Line of Sight phones: image gaps halved */
   }
@@ -920,7 +920,7 @@
       ],
       images: [
         { name: "GSAPP_02.JPG", src: "images/GSAPP_02.jpg" },
-        { name: "GSAPP_03.JPG", src: "images/GSAPP_03.jpg", cls: "gs03", crop: [0.075, 0.075, 0.925, 0.925, 1.2814], caps: ["01. Current Embassy", "02. Creating an In-Between Space", "03. Defining a New Boundary", "04. Program Placement", "05. Connecting All Spaces"], top: 140, width: "66.67%", cycle: ["images/GSAPP_04.jpg", "images/GSAPP_05.jpg", "images/GSAPP_06.jpg", "images/GSAPP_07.jpg"] },
+        { name: "GSAPP_03.JPG", src: "images/GSAPP_03.jpg", cls: "gs03", crop: [0.075, 0.0795, 0.925, 0.9847, 1.3636], caps: ["01. Current Embassy", "02. Creating an In-Between Space", "03. Defining a New Boundary", "04. Program Placement", "05. Connecting All Spaces"], top: 140, width: "66.67%", cycle: ["images/GSAPP_04.jpg", "images/GSAPP_05.jpg", "images/GSAPP_06.jpg", "images/GSAPP_07.jpg"] },
         // plans sized to match the drawn width of the 광교 structural plans (their sheets have ~8% white margins each side)
         { name: "GSAPP_08.JPG", src: "images/GSAPP_08.jpg", top: 180, width: "84%" },
         { name: "GSAPP_09.JPG", src: "images/GSAPP_09.jpg", top: 100, width: "84%" },
